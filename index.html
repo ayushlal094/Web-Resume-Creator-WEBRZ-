@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WEBRZ - Web Resume Generator</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page-bg">
+
+  <header class="site-header">
+    <div class="brand">
+      <h1>WEBRZ</h1>
+      <p class="tagline">Create Your Professional Web Resume</p>
+    </div>
+    <div class="site-link">
+      <a href="./" title="Project Home">Visit Project Site</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+  <!-- ================= FORM ================= -->
+    <div id="form" class="panel">
+
+    <!-- STEP 1 -->
+    <div class="step active">
+      <h2>Personal Details</h2>
+
+      <input id="name" placeholder="Full Name">
+      <input id="designation" placeholder="Designation (e.g. Frontend Developer)">
+      <input id="address" placeholder="Address">
+      <input id="mobile" placeholder="Mobile Number">
+      <input id="email" placeholder="Email (you@example.com)">
+      <input id="linkedin" placeholder="LinkedIn Profile Link">
+      <input id="github" placeholder="GitHub Profile Link">
+      <input id="website" placeholder="Personal Website (https://example.com)">
+
+      <button onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <h2>Skills & Interests</h2>
+
+      <input id="skills" placeholder="Skills (comma separated)">
+      <input id="languages" placeholder="Languages Known">
+      <input id="hobbies" placeholder="Hobbies">
+
+      <button onclick="prevStep()">Back</button>
+      <button onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <h2>Education</h2>
+
+      <input id="tenth" placeholder="10th Percentage">
+      <input id="tenthBoard" placeholder="10th Board (e.g. CBSE)">
+      <input id="twelfth" placeholder="12th Percentage">
+      <input id="twelfthBoard" placeholder="12th Board (e.g. State Board)">
+      <input id="cgpa" placeholder="Graduation CGPA">
+
+      <button onclick="prevStep()">Back</button>
+      <button onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <h2>Projects</h2>
+
+      <input id="projectName" placeholder="Project Name">
+      <input id="projectLink" placeholder="GitHub Project Link">
+      <button onclick="addProject()">Add Project</button>
+
+      <ul id="projectList"></ul>
+
+      <button onclick="prevStep()">Back</button>
+      <button onclick="generateResume()">Generate Resume</button>
+    </div>
+
+  </div>
+
+  <!-- ================= RESUME ================= -->
+    <aside id="resume" class="panel hidden">
+
+      <div class="resume-header">
+        <div>
+          <h2 id="rName"></h2>
+          <h3 id="rDesignation" class="designation"></h3>
+          <p id="rAddress"></p>
+        </div>
+        <div class="resume-links">
+          <a id="rWebsite" target="_blank" rel="noopener" class="site-anchor">Website</a>
+          <a id="rProjectSite" target="_blank" rel="noopener" class="site-anchor project-site">Project Site</a>
+          <div class="share-area">
+            <button onclick="createShareLink()" class="share-btn">Share Resume</button>
+            <input id="shareLink" readonly placeholder="Generated link will appear here">
+            <button onclick="copyShareLink()" class="share-btn">Copy</button>
+          </div>
+        </div>
+      </div>
+
+        <div class="social">
+            <a id="rLinkedIn" target="_blank" rel="noopener" title="LinkedIn" role="button" aria-label="Open LinkedIn profile">
+              <img src="linkedinlogo.svg" alt="LinkedIn" class="social-icon">
+            </a>
+
+          <a id="rGitHub" target="_blank" rel="noopener" title="GitHub" role="button" aria-label="Open GitHub profile">
+            <img src="githubloogo.svg" alt="GitHub" class="social-icon">
+          </a>
+
+          <a id="rWhatsApp" target="_blank" rel="noopener" title="WhatsApp" role="button" aria-label="Open WhatsApp chat">
+            <img src="C:\Users\PC\OneDrive\Desktop\webrz\whatsapplogo.svg" alt="WhatsApp" class="social-icon">
+          </a>
+          <a id="rEmail" target="_blank" rel="noopener" title="Email" role="button" aria-label="Send Email">
+            <img src="gmaillogo.svg" alt="Gmail" class="social-icon">
+          </a>
+        </div>
+
+      <section>
+        <h3>🎓 Education</h3>
+        <div class="card education-grid">
+          <div>
+            <p><strong>10th:</strong> <span id="r10"></span>%</p>
+            <p><strong>Board:</strong> <span id="r10Board"></span></p>
+          </div>
+
+          <div>
+            <p><strong>12th:</strong> <span id="r12"></span>%</p>
+            <p><strong>Board:</strong> <span id="r12Board"></span></p>
+          </div>
+
+          <div style="grid-column:1/-1;margin-top:8px">
+            <p><strong>Graduation CGPA:</strong> <span id="rCgpa"></span></p>
+          </div>
+        </div>
+      </section>
+
+    <div class="two-col">
+      <div class="col">
+        <section class="card-section">
+          <h3>💼 Skills</h3>
+          <p id="rSkills"></p>
+        </section>
+
+        <section class="card-section">
+          <h3>🌐 Languages Known</h3>
+          <p id="rLanguages"></p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card-section">
+          <h3>🎯 Hobbies</h3>
+          <p id="rHobbies"></p>
+        </section>
+
+        <section class="card-section">
+          <h3>📂 Projects</h3>
+          <div id="rProjects"></div>
+        </section>
+      </div>
+    </div>
+
+    <button onclick="window.print()">Download PDF</button>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
